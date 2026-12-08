@@ -1,13 +1,18 @@
 ---
 // Real brand marks (full-colour, from the @iconify-json/logos set), rendered to
-// inline SVG at build time — no client JS. Two floating glass rows drifting in
-// opposite directions.
+// inline SVG at build time — no client JS. Three floating glass rows drift in
+// alternating directions.
 import { icons } from '@iconify-json/logos';
+import { icons as simpleIcons } from '@iconify-json/simple-icons';
 import { getIconData, iconToSVG, iconToHTML, replaceIDs } from '@iconify/utils';
 
 // Marks that are black in the official artwork and vanish on the dark glass.
-const MONO = new Set(['expo-icon', 'elevenlabs', 'astro-icon']);
+const MONO = new Set(['expo-icon', 'elevenlabs', 'astro-icon', 'canva']);
 const rows = [
+  { label: 'Design Tools', tools: [
+    ['adobe-illustrator', 'Adobe Illustrator'], ['adobe-premiere', 'Adobe Premiere Pro'],
+    ['adobe-indesign', 'Adobe InDesign'], ['canva', 'Canva'], ['figma', 'Figma'],
+  ] },
   { label: 'Frontend', tools: [
     ['html-5', 'HTML'], ['css-3', 'CSS'], ['javascript', 'JavaScript'], ['react', 'React'], ['nextjs-icon', 'Next.js'],
   ] },
@@ -17,7 +22,7 @@ const rows = [
   ] },
 ];
 const svg = (id: string) => {
-  const data = getIconData(icons, id);
+  const data = getIconData(id === 'canva' ? simpleIcons : icons, id);
   if (!data) throw new Error(`Missing logo: ${id}`);
   const { attributes, body } = iconToSVG(data, { height: 'auto' });
   return iconToHTML(replaceIDs(body), { ...attributes, 'aria-hidden': 'true', focusable: 'false' });
@@ -29,7 +34,7 @@ const rendered = rows.map((row) => ({ ...row, tools: row.tools.map(([id, name]) 
     <div class="glass logos__row reveal">
       <p class="logos__label">{row.label}</p>
       <div class="logos__window">
-        <div class:list={['logos__track', { 'logos__track--reverse': index === 1 }]}>
+        <div class:list={['logos__track', { 'logos__track--reverse': index === 2 }]}>
           {[0, 1].map((copy) => (
             <ul class="logos__group" role="list" aria-hidden={copy === 1 ? 'true' : undefined}>
               {row.tools.map((tool) => (
@@ -52,7 +57,7 @@ const rendered = rows.map((row) => ({ ...row, tools: row.tools.map(([id, name]) 
     border-radius: 999px; padding: 10px 10px 10px 24px;
     animation: logos-float 9s ease-in-out infinite;
   }
-  .logos__row:nth-child(2) { animation-delay: -4.5s; margin-left: clamp(0px, 6vw, 72px); }
+  .logos__row:nth-child(3) { animation-delay: -4.5s; margin-left: clamp(0px, 6vw, 72px); }
   .logos__label { margin: 0; font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
   .logos__window {
     overflow: hidden; min-width: 0;
@@ -75,7 +80,7 @@ const rendered = rows.map((row) => ({ ...row, tools: row.tools.map(([id, name]) 
   @keyframes logos-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
   @media (max-width: 620px) {
     .logos__row { grid-template-columns: 1fr; border-radius: 22px; padding: 14px; gap: 10px; }
-    .logos__row:nth-child(2) { margin-left: 0; }
+    .logos__row:nth-child(3) { margin-left: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
     .logos__row { animation: none; }
