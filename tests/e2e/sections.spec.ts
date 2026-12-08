@@ -14,7 +14,7 @@ test('sections render in order with real content (JS off too)', async ({ browser
   for (const item of [...primary, ...secondary]) await expect(page.getByRole('heading', { name: item.title, exact: true })).toBeVisible();
   for (const project of projects) {
     await expect(page.getByRole('heading', { name: project.name, exact: true })).toBeVisible();
-    if (project.href) await expect(page.getByRole('link', { name: `Visit ${project.name}` })).toHaveAttribute('href', project.href);
+    if (project.href) await expect(page.getByRole('link', { name: project.linkLabel ?? `Visit ${project.name}` })).toHaveAttribute('href', project.href);
     else await expect(page.getByRole('link', { name: `Visit ${project.name}` })).toHaveCount(0);
   }
   for (const role of experience) {

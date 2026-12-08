@@ -12,7 +12,7 @@ const wide = projects.slice(4);
   <ul class="projects" role="list">
     {squares.map((project) => (
       <li class="glass project reveal" data-tilt>
-        <img class="project__shot" src={project.cover} alt="" width="900" height="563" loading="lazy" decoding="async" />
+        <img class:list={['project__shot', { 'project__shot--center': project.coverPosition === 'center' }]} src={project.cover} alt="" width="900" height="563" loading="lazy" decoding="async" />
         <div class="project__shade" aria-hidden="true"></div>
         <div class="project__top">
           <span class:list={['chip', { 'chip--accent': project.status === 'LIVE' }]}>{project.status === 'LIVE' ? 'Live' : 'In progress'}</span>
@@ -24,7 +24,7 @@ const wide = projects.slice(4);
           <ul class="project__facts" role="list">{project.facts.map((fact) => <li class="chip">{fact}</li>)}</ul>
           <p class="project__role">My role: {project.role}</p>
           {project.href
-            ? <a class="project__link" href={project.href} target="_blank" rel="noopener">Visit {project.name} <span aria-hidden="true">↗</span></a>
+            ? <a class="project__link" href={project.href} target="_blank" rel="noopener">{project.linkLabel ?? `Visit ${project.name}`} <span aria-hidden="true">↗</span></a>
             : <p class="project__soon">Coming soon.</p>}
         </div>
       </li>
@@ -44,7 +44,7 @@ const wide = projects.slice(4);
         <p class="project__role">My role: {project.role}</p>
       </div>
       {project.href
-        ? <a class="project__link upcoming__cta" href={project.href} target="_blank" rel="noopener">Visit {project.name} <span aria-hidden="true">↗</span></a>
+        ? <a class="project__link upcoming__cta" href={project.href} target="_blank" rel="noopener">{project.linkLabel ?? `Visit ${project.name}`} <span aria-hidden="true">↗</span></a>
         : <p class="project__soon upcoming__soon">Launching soon.</p>}
     </div>
   ))}
@@ -68,6 +68,7 @@ const wide = projects.slice(4);
     mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
     transform: scale(1.02); transform-origin: 70% 0; transition: transform .8s cubic-bezier(.2,.7,.2,1), opacity .5s ease;
   }
+  .project__shot--center { object-position: center; }
   .project__shade {
     position: absolute; inset: 0; z-index: -1;
     background: linear-gradient(180deg, rgb(4 10 7 / 30%) 0%, rgb(4 10 7 / 0%) 22%, rgb(4 10 7 / 0%) 40%, rgb(4 10 7 / 55%) 62%);

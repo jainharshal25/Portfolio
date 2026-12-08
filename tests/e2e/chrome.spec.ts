@@ -57,22 +57,27 @@ test('footer lists the site pages, projects and contact channels', async ({ page
   for (const label of ['Home', 'Skills', 'Craft', 'Projects', 'Experience', 'Contact']) {
     await expect(footer.getByRole('navigation', { name: 'Footer: explore' }).getByRole('link', { name: label, exact: true })).toHaveAttribute('href', /^#/);
   }
-  for (const { name } of projects.filter((project) => project.href)) {
-    await expect(footer.getByRole('navigation', { name: 'Footer: projects' }).getByRole('link', { name })).toHaveAttribute('href', /^https:\/\//);
+  for (const { name, href } of projects.filter((project) => project.href)) {
+    await expect(footer.getByRole('navigation', { name: 'Footer: projects' }).getByRole('link', { name })).toHaveAttribute('href', href);
   }
   await expect(footer.getByRole('link', { name: 'GitLab' })).toHaveAttribute('href', /gitlab\.com/);
   await expect(footer.getByRole('link', { name: /Back to top/ })).toHaveAttribute('href', '#top');
 });
 
-test('brand marquee: real logos, two moving rows, static under reduced motion', async ({ browser }) => {
+test('brand marquee: real logos, three moving rows, static under reduced motion', async ({ browser }) => {
   const page = await browser.newPage();
   await page.goto('/');
   const rows = page.locator('.logos__row');
-  await expect(rows).toHaveCount(2);
-  await expect(page.locator('.logos__row').first()).toContainText('Market with');
-  // Inline SVG brand marks, each with an accessible name.
-  expect(await page.locator('.logos__tile svg').count()).toBeGreaterThan(40);
-  for (const name of ['Meta Ads', 'Google Ads', 'Shopify', 'Claude', 'Python', 'Cloudflare']) await expect(page.locator('.logos').getByText(name, { exact: true }).first()).toBeAttached();
+  await expect(rows).toHaveCount(3);
+  for (const [index, label] of ['Design Tools', 'Frontend', 'Backend'].entries()) {
+    await expect(rows.nth(index).locator('.logos__label')).toHaveText(label);
+  }
+  const designTools = rows.first().locator('.logos__group').first();
+  for (const name of ['Adobe Illustrator', 'Adobe Premiere Pro', 'Adobe InDesign', 'Canva', 'Figma']) {
+    const tile = designTools.locator(`.logos__tile[title="${name}"]`);
+    await expect(tile).toHaveCount(1);
+    await expect(tile.locator('svg')).toHaveCount(1);
+  }
   await expect(page.locator('.logos__track').first()).toHaveCSS('animation-name', 'logos-scroll');
   await expect(rows.first()).toHaveCSS('animation-name', 'logos-float');
   await page.close();
