@@ -12,7 +12,10 @@ const wide = projects.slice(4);
   <ul class="projects" role="list">
     {squares.map((project) => (
       <li class="glass project reveal" data-tilt>
-        <img class:list={['project__shot', { 'project__shot--center': project.coverPosition === 'center' }]} src={project.cover} alt="" width="900" height="563" loading="lazy" decoding="async" />
+        <img class:list={['project__shot', {
+          'project__shot--center': project.coverPosition === 'center',
+          'project__shot--contain': project.coverFit === 'contain',
+        }]} src={project.cover} alt="" width="900" height="563" loading="lazy" decoding="async" />
         <div class="project__shade" aria-hidden="true"></div>
         <div class="project__top">
           <span class:list={['chip', { 'chip--accent': project.status === 'LIVE' }]}>{project.status === 'LIVE' ? 'Live' : 'In progress'}</span>
@@ -69,6 +72,7 @@ const wide = projects.slice(4);
     transform: scale(1.02); transform-origin: 70% 0; transition: transform .8s cubic-bezier(.2,.7,.2,1), opacity .5s ease;
   }
   .project__shot--center { object-position: center; }
+  .project__shot--contain { object-fit: contain; object-position: center; background-color: #f8f6ef; }
   .project__shade {
     position: absolute; inset: 0; z-index: -1;
     background: linear-gradient(180deg, rgb(4 10 7 / 30%) 0%, rgb(4 10 7 / 0%) 22%, rgb(4 10 7 / 0%) 40%, rgb(4 10 7 / 55%) 62%);

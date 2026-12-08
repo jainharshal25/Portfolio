@@ -1,7 +1,7 @@
 // Your featured work. Add another entry here when you are ready to expand the portfolio.
 export type Project = { slug: string; index: number; name: string; status: 'LIVE' | 'IN PROGRESS';
   pitch: string; facts: [string, string, string]; role: string; href?: string; linkLabel?: string;
-  cover: string; coverPosition?: 'center' };
+  cover: string; coverPosition?: 'center'; coverFit?: 'contain' };
 
 export const projects: Project[] = [
   {
@@ -18,8 +18,22 @@ export const projects: Project[] = [
     coverPosition: 'center',
   },
   {
-    slug: 'food-catering-website',
+    slug: 'mobile-app-ui',
     index: 2,
+    name: 'Mobile App UI',
+    status: 'LIVE',
+    pitch: 'A neighborhood services app concept connecting residents with trusted nearby experts.',
+    facts: ['Mobile App UI', 'Figma Prototype', 'Neighborhood Services'],
+    role: 'App, Web UI Developer',
+    href: 'https://www.figma.com/design/KAHU0FEOeI81O5T7Xvme1Q/MOBILE-APP?node-id=0-1&p=f',
+    linkLabel: 'Open in Figma',
+    cover: '/projects/mobile-app-ui.png',
+    coverPosition: 'center',
+    coverFit: 'contain',
+  },
+  {
+    slug: 'food-catering-website',
+    index: 3,
     name: 'Food Catering Website',
     status: 'LIVE',
     pitch: 'A responsive food catering website designed to present the catering experience, menu offering, and services in a clear, engaging interface.',
@@ -30,7 +44,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'Legal Lawyer-website',
-    index: 3,
+    index: 4,
     name: 'Legal Lawyer Website',
     status: 'LIVE',
     pitch: 'A responsive Law legal lawyer  website designed to present the Overview of firm.',
@@ -41,7 +55,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'pottery-studio-website',
-    index: 4,
+    index: 5,
     name: 'pottery Studio Website',
     status: 'LIVE',
     pitch: 'A responsive pottery studio website designed to present the Overview of pottery making and stuffs.',
@@ -52,7 +66,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'smart-buy-website',
-    index: 5,
+    index: 6,
     name: 'smart buy website',
     status: 'LIVE',
     pitch: 'A responsive smart buy website designed to present the Overview of smart buying and stuffs.',
