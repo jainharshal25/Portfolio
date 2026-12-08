@@ -6,15 +6,15 @@ export type Role = { role: string; org: string; period: string; place: string; s
 export type School = { school: string; credential: string; period: string; logo?: string };
 
 export const proof: Proof[] = [
-  { value: '1+', label: 'Year of professional web development experience' },
+  { value: '2+', label: 'Year of professional web development experience' },
   { value: '4', label: 'Frontend, backend, CMS, and database areas' },
   { value: 'B.Tech', label: 'Computer Science - Artificial Intelligence' },
-  { value: 'Full Stack', label: 'Web and application development' },
+  { value: 'UI Designer & Full Stack Developer', label: 'Web and application development' },
 ];
 
 export const experience: Role[] = [
   {
-    role: 'Web Developer',
+    role: 'UI and Web Developer',
     org: 'Infinity Online Solutions',
     period: 'January 2025 - February 2026',
     place: 'Remote',
@@ -26,7 +26,7 @@ export const experience: Role[] = [
     ],
   },
   {
-    role: 'Full Stack Development Intern',
+    role: 'UI and Full Stack Development Intern',
     org: 'IBM / All Soft - Internship Program',
     period: 'February 2024 - May 2024',
     place: 'India',

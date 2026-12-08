@@ -2,6 +2,10 @@
 export type Capability = { title: string; body: string; proof: string };
 
 export const primary: Capability[] = [
+  { title: 'Adobe InDesign', body: 'Structuring accessible, semantic, and well-organized web pages for clear content and reliable browser behavior.', proof: 'Responsive website development and semantic page layouts.' },
+  { title: 'Adobe Premiere Pro', body: 'Structuring accessible, semantic, and well-organized web pages for clear content and reliable browser behavior.', proof: 'Responsive website development and semantic page layouts.' },
+  { title: 'Adobe Illustrator', body: 'Structuring accessible, semantic, and well-organized web pages for clear content and reliable browser behavior.', proof: 'Responsive website development and semantic page layouts.' },
+  { title: 'Figma', body: 'Structuring accessible, semantic, and well-organized web pages for clear content and reliable browser behavior.', proof: 'Responsive website development and semantic page layouts.' },
   { title: 'HTML', body: 'Structuring accessible, semantic, and well-organized web pages for clear content and reliable browser behavior.', proof: 'Responsive website development and semantic page layouts.' },
   { title: 'CSS', body: 'Creating responsive layouts, visual systems, animations, and polished interfaces across screen sizes.', proof: 'Custom layouts, responsive styling, and cross-device testing.' },
   { title: 'JavaScript', body: 'Adding interactive behavior, dynamic content, and practical browser-side functionality to web experiences.', proof: 'Interactive interfaces, form integrations, and frontend features.' },
